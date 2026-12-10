@@ -1,0 +1,475 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriShield</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0c3b2a"><link rel="icon" href="icon-192.png">
+<style>/* AgriShield – interface styles v2 */
+:root{--g:#1b7f4b;--gd:#0c3b2a;--gm:#145c3a;--lime:#b8e45a;--s:#cfe6c4;--c:#f3f7ee;--y:#f2b705;--r:#e5483b;--ok:#22b35a;--t:#10261c;--mut:#5d7366;--bd:#e1eada;--sh:0 12px 32px rgba(12,59,42,.10);--rad:26px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Kannada","Noto Sans Devanagari","Noto Sans Telugu",sans-serif;background:var(--c);color:var(--t);line-height:1.55;position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+body::before{width:520px;height:520px;right:-140px;top:-120px;background:#d5f0a8;opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+body::after{width:480px;height:480px;left:-160px;top:260px;background:#b9e3d0;opacity:.7;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(40px,60px)}}
+
+/* ---------- top bar ---------- */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--gd)}
+.brand svg{width:36px;height:36px;flex:none}
+.brand em{color:var(--g);font-style:normal}
+.links{display:flex;gap:4px;margin:0 auto}
+.links a{display:flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;color:#3c5547;cursor:pointer;transition:.2s;white-space:nowrap}
+.links a::before{content:attr(data-e);font-size:16px;transition:.2s}
+.links a:hover{background:#eaf3e2}
+.links a.on{background:var(--gd);color:#fff;box-shadow:0 6px 16px rgba(12,59,42,.25)}
+select{padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:#fff;font-size:14px;font-weight:600;color:var(--gd);cursor:pointer}
+
+/* ---------- pages ---------- */
+.pg{max-width:1060px;margin:0 auto;padding:22px 18px 70px;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin:.2em 0;letter-spacing:-.8px;color:var(--gd)}
+h2{color:var(--gd);font-size:22px;letter-spacing:-.3px;margin:.2em 0 .5em}
+h3{margin:0}
+.ptitle{font-size:30px;margin:.1em 0 .6em;display:flex;align-items:center;gap:12px}
+.ptitle::before{content:attr(data-e);display:grid;place-items:center;width:50px;height:50px;border-radius:17px;font-size:26px;background:linear-gradient(135deg,#e3f5c8,#bfe28d);box-shadow:0 8px 18px rgba(88,160,60,.28)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:44px 40px;border-radius:34px;color:#fff;overflow:hidden;background:radial-gradient(520px 320px at 85% 20%,rgba(184,228,90,.35),transparent 65%),linear-gradient(135deg,#0c3b2a 0%,#146b3e 60%,#2a9150 100%);box-shadow:0 24px 60px rgba(12,59,42,.35)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px);pointer-events:none}
+.hero-txt{position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero p{font-size:18px;opacity:.92;max-width:520px;margin:.4em 0 1.1em}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:700;letter-spacing:.4px}
+.pills{margin-top:14px}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;font-weight:600;margin:4px 6px 0 0}
+.pill.off{background:var(--lime);color:var(--gd);border-color:var(--lime)}
+.hero-art{position:relative;z-index:1}
+.art{width:100%;height:auto;display:block;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.3);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.scan{animation:scan 3.6s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(400px)}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,var(--g),#136b3c);color:#fff;border:0;border-radius:15px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:4px;transition:.2s;box-shadow:0 8px 18px rgba(27,127,75,.28);font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(27,127,75,.35)}
+.btn:active{transform:none}
+.btn.l{background:#fff;color:var(--gd);border:2px solid var(--g);box-shadow:none}
+.btn.l:hover{background:#eef6e8}
+.btn:disabled{opacity:.4}
+.btn.hero-btn{background:linear-gradient(135deg,#d6f27a,var(--lime));color:var(--gd);font-size:18px;padding:15px 30px;box-shadow:0 10px 24px rgba(184,228,90,.45)}
+.btn.hero-btn::after{content:" →"}
+#bUp::before{content:"⬆️"}#bCam::before{content:"📷"}#analyze::before{content:"✨"}#bCap::before{content:"⏺️"}#bSw::before{content:"🔄"}
+#bSp::before{content:"🎯"}#bSave::before{content:"💾"}#bPrint::before{content:"🖨️"}#bShare::before{content:"↗️"}#dSpk::before{content:"🔊"}#mic::before{content:"🎤"}#send::before{content:"➤"}
+#analyze{font-size:18px;padding:15px 30px}
+
+/* ---------- cards / generic ---------- */
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--rad);padding:20px;box-shadow:var(--sh)}
+.card b.n{font-size:36px;display:block;line-height:1.1;color:var(--gd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+img,canvas,video{max-width:100%;border-radius:18px}
+canvas{touch-action:none}
+.warn{background:linear-gradient(135deg,#fff8dc,#fff3c4);border:1px solid #f1dc8a;border-left:6px solid var(--y);padding:12px 16px;border-radius:16px;margin:14px 0;font-size:14px}
+.mut{color:var(--mut);font-size:14px;margin:8px 0 0}
+
+/* home */
+.feat{text-align:center;padding:24px 14px;transition:.25s}
+.feat:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(12,59,42,.16)}
+.fi{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:21px;font-size:32px;background:linear-gradient(135deg,#e6f5d0,#c5e6a0)}
+.feat h3{font-size:17px;color:var(--gd)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0 22px}
+.flow div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid var(--bd);box-shadow:var(--sh);font-weight:700;color:var(--gd)}
+.flow b{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--gd);color:var(--lime);font-size:17px}
+
+/* ---------- scan page ---------- */
+.banner{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0c3b2a,#1b7f4b 70%,#3aa05e);color:#fff;border-radius:30px;padding:26px 28px;margin-bottom:18px;box-shadow:0 18px 40px rgba(12,59,42,.28)}
+.banner::after{content:"🌾";position:absolute;right:18px;top:-18px;font-size:130px;opacity:.1;pointer-events:none}
+.banner h1{color:#fff;margin:0;font-size:clamp(26px,4.4vw,38px)}
+.banner p{margin:.3em 0 0;opacity:.95;max-width:480px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
+.steps span{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;font-weight:600;opacity:.7;transition:.3s}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);font-size:13px}
+.steps i{font-style:normal}
+.steps span.on{opacity:1;background:rgba(255,255,255,.2)}
+.steps span.on b{background:var(--lime);color:var(--gd)}
+.split{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+.hub{display:grid;gap:16px}
+.big{position:relative;text-align:center;padding:36px 16px 28px;border:2px dashed #9fc79a;background:linear-gradient(#fff,#f3faec);cursor:pointer;transition:.25s;overflow:hidden}
+.big::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;left:50%;top:-60px;transform:translateX(-50%);background:radial-gradient(#d6f27a,transparent 70%);opacity:.6;transition:.3s}
+.big:hover,.big.hv{transform:translateY(-6px);box-shadow:0 20px 40px rgba(27,127,75,.22);border-color:var(--g);background:#effaea}
+.big:hover::before,.big.hv::before{transform:translateX(-50%) scale(1.5)}
+.ic{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:0 auto 12px;border-radius:28px;font-size:44px;background:#fff;box-shadow:0 10px 22px rgba(12,59,42,.14)}
+.guide{position:sticky;top:84px}
+.guide b{font-size:16px;color:var(--gd)}
+.legend{display:grid;gap:8px;margin:12px 0}
+.legend span{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#f5f9f0;font-weight:600}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:6px;flex:none}
+.legend u{text-decoration:none}
+.chip{display:block;background:#eef6e6;border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin:8px 0 0;font-size:14px;font-weight:600;color:var(--gm)}
+.chip u{text-decoration:none}
+.imgwrap{position:relative;border-radius:20px;overflow:hidden;background:#eef4e7}
+#pvBox img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px}
+#pvBox.scanning .imgwrap::before{content:"";position:absolute;inset:0;background:rgba(12,59,42,.38);z-index:1}
+#pvBox.scanning .imgwrap::after{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;z-index:2;background:linear-gradient(transparent,rgba(184,228,90,.6));border-bottom:3px solid var(--lime);animation:sweep 1.1s linear infinite}
+@keyframes sweep{to{top:100%}}
+#pvBox.scanning .actions{opacity:.5;pointer-events:none}
+#camBox video{width:100%;background:#000}
+
+/* ---------- results ---------- */
+.rh{font-size:28px;margin:30px 0 8px;display:flex;align-items:center;gap:10px}
+.rh::before{content:"📊"}
+.rgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.photo{padding:14px}
+.phead{display:flex;justify-content:flex-end;margin-bottom:4px}
+#out{display:block;width:100%;cursor:pointer;border:1px solid var(--bd)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats .stat:last-child{grid-column:1/-1}
+.stat{position:relative;overflow:hidden;padding:18px}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:6px}
+.stat.h::before{background:var(--ok)}.stat.a::before{background:var(--r)}.stat.u::before{background:var(--y)}.stat.t::before{background:var(--g)}
+.stat.h b.n{color:#157a3a}.stat.a b.n{color:#c0392b}.stat.u b.n{color:#b8860b}
+.stat span{font-size:14px;font-weight:600;color:var(--mut)}
+.stat small{color:var(--mut);font-weight:700}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;margin:8px auto 0}
+.ring i{background:#fff;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font:800 24px system-ui;color:var(--gd);box-shadow:inset 0 2px 8px rgba(0,0,0,.08)}
+.sec3d{margin-top:16px}
+#w3{position:relative;width:100%;height:min(62vh,500px);background:#cfdcc6;border-radius:22px;overflow:hidden;touch-action:none;border:3px solid #fff;box-shadow:0 14px 34px rgba(12,59,42,.22)}
+#gl,#ov{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:0}
+#ov{pointer-events:none}
+.zc{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:2px}
+.zc .btn{padding:8px 14px;margin:2px;font-size:18px;border-radius:13px;min-width:46px}
+#det{margin-top:16px;border-top:6px solid var(--g)}
+#dSp{white-space:pre-line;background:#f1f8ea;border:1px solid var(--bd);border-radius:16px;padding:14px}
+.dock{position:sticky;bottom:14px;z-index:15;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:20px auto 0;width:max-content;max-width:100%;padding:8px 10px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 14px 34px rgba(12,59,42,.22)}
+
+/* ---------- assistant ---------- */
+.chatwrap{padding:0;overflow:hidden}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(135deg,#0c3b2a,#1b7f4b)}
+.av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);font-size:24px}
+.chathead b{display:block;font-size:17px}.chathead small{opacity:.9;font-weight:600}
+.chat{height:min(50vh,380px);overflow:auto;background:linear-gradient(#f7fbf2,#eef5e8);padding:16px}
+.m{white-space:pre-line;margin:10px 0;padding:11px 15px;border-radius:20px;max-width:86%;box-shadow:0 3px 10px rgba(12,59,42,.08);animation:rise .3s ease both}
+.m.u{background:linear-gradient(135deg,var(--g),#136b3c);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.m.b{background:#fff;border-bottom-left-radius:6px}
+.qc{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+.qc::-webkit-scrollbar{display:none}
+.qchip{flex:none;border:1px solid var(--bd);background:#f1f8ea;color:var(--gm);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.qchip:hover{background:var(--gd);color:#fff;transform:translateY(-2px)}
+.row{display:flex;gap:8px;padding:12px 14px 14px;align-items:center}
+.row input{flex:1;min-width:0;padding:14px 16px;border-radius:18px;border:2px solid var(--bd);font-size:16px;font-family:inherit;outline:0;background:#fff}
+.row input:focus{border-color:var(--g)}
+
+/* ---------- library ---------- */
+#libL{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+#libL .warn{grid-column:1/-1;margin:0}
+.lcard{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.lcard:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(12,59,42,.16)}
+.lcard .lh{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(135deg,#e8f6d2,#d3ecb4)}
+.lcard:nth-child(3n+2) .lh{background:linear-gradient(135deg,#fdf0c9,#f7de8e)}
+.lcard:nth-child(3n) .lh{background:linear-gradient(135deg,#d9efe6,#b6e0d0)}
+.lcard .lh h2{margin:0;font-size:18px}
+.lic{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.08);flex:none}
+.lcard .lb{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:2px}
+.lcard .lb p{margin:.4em 0}
+.lcard .lb>div{background:#f5faef;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;font-size:14px}
+.lcard .lb .btn{align-self:flex-start;margin:10px 0 0}
+
+/* ---------- reports ---------- */
+#repL{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+#repL>.card{margin:0!important;padding:14px;transition:.25s}
+#repL>.card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(12,59,42,.16)}
+#repL>.card img{width:100%!important;max-width:none!important;height:170px;object-fit:cover}
+#repL>.card p{margin:10px 2px;font-weight:600}
+#repL>.card .btn{padding:10px 14px;font-size:14px}
+#repL>p{grid-column:1/-1;text-align:center;padding:46px 16px;border:2px dashed #b9d4b2;border-radius:26px;background:#fff;color:var(--mut);font-weight:600;font-size:17px}
+#repL>p::before{content:"📄";display:block;font-size:56px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}
+
+/* ---------- toast + print ---------- */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;display:none;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea h1{color:#000}body{background:#fff}body::before,body::after{display:none}}
+
+/* ---------- tablets / phones ---------- */
+@media(max-width:900px){.split{grid-template-columns:1fr}.guide{position:static}.rgrid{grid-template-columns:1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:30px 22px}.hero-art{order:-1;max-width:420px;margin:0 auto}}
+@media(max-width:720px){
+nav{padding:8px 12px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+select{margin-left:auto}
+.pg{padding:16px 12px 120px}
+.banner{padding:22px 18px;border-radius:26px}
+.btn{padding:12px 18px;font-size:15px}
+.ptitle{font-size:24px}
+/* app-style bottom tab bar */
+.links{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;margin:0;justify-content:space-around;gap:0;padding:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:26px;box-shadow:0 16px 40px rgba(12,59,42,.28)}
+.links a{flex:1;flex-direction:column;gap:0;padding:7px 2px;font-size:11px;border-radius:20px}
+.links a::before{font-size:22px}
+.links a.on{box-shadow:none}
+.dock{position:static;width:100%;margin-top:16px}
+#toast{bottom:100px}
+}
+</style></head><body>
+
+<nav>
+<b class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9150"/><stop offset="1" stop-color="#0c3b2a"/></linearGradient></defs><path d="M32 4 55 12v18c0 14-9.500 24-23 30C18.500 54 9 44 9 30V12Z" fill="url(#lg)"/><path d="M32 46c-9-6-11-15-9-23 8 1 15 6 15 16 0 2-2 5-6 7Z" fill="#b8e45a"/><path d="M32 46c0-8 1-14 6-19" stroke="#0c3b2a" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg><span>Agri<em>Shield</em></span></b>
+<div class="links"><a data-p="home" data-e="🏠" data-i="home"></a><a data-p="scan" data-e="📷" data-i="scan"></a><a data-p="lib" data-e="📚" data-i="lib"></a><a data-p="rep" data-e="📄" data-i="rep"></a><a data-p="ast" data-e="🎙️" data-i="ast"></a></div>
+<select id="lang"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+</nav>
+
+<!-- HOME -->
+<div class="pg" id="p-home">
+<section class="hero">
+<div class="hero-txt"><span class="eyebrow">🛡️ AgriShield</span><h1 data-i="h1"></h1><p data-i="sub"></p>
+<button class="btn hero-btn" data-go="scan" data-i="start"></button>
+<div class="pills"><span class="pill" data-i="ready"></span><span class="pill" id="net"></span><span class="pill" data-i="f4"></span></div></div>
+<div class="hero-art"><svg class="art" viewBox="0 0 520 400" aria-hidden="true"><defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f2b0"/><stop offset="1" stop-color="#f6f8dc"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fae5c"/><stop offset="1" stop-color="#1f6b3c"/></linearGradient>
+<g id="pl"><path d="M0 0C-2-18-2-30 0-40" stroke="#1b5e34" stroke-width="3" fill="none"/><path d="M0-14C-22-18-26-36-20-42-8-38-2-28 0-14Z" fill="#3fa65a"/><path d="M0-22C22-26 26-44 20-50 8-46 2-36 0-22Z" fill="#58bf6c"/></g>
+</defs>
+<rect width="520" height="400" fill="url(#sk)"/>
+<circle cx="425" cy="85" r="40" fill="#f9d649" opacity=".92"/>
+<path d="M0 190Q130 150 260 185T520 170V400H0Z" fill="#8cc779"/>
+<path d="M0 235H520V400H0Z" fill="url(#gr)"/>
+<use href="#pl" transform="translate(36 262) scale(0.8)"/><use href="#pl" transform="translate(100 262) scale(0.8)"/><use href="#pl" transform="translate(164 262) scale(0.8)"/><use href="#pl" transform="translate(228 262) scale(0.8)"/><use href="#pl" transform="translate(292 262) scale(0.8)"/><use href="#pl" transform="translate(356 262) scale(0.8)"/><use href="#pl" transform="translate(420 262) scale(0.8)"/><use href="#pl" transform="translate(484 262) scale(0.8)"/><use href="#pl" transform="translate(30 312) scale(1.0)"/><use href="#pl" transform="translate(110 312) scale(1.0)"/><use href="#pl" transform="translate(190 312) scale(1.0)"/><use href="#pl" transform="translate(270 312) scale(1.0)"/><use href="#pl" transform="translate(350 312) scale(1.0)"/><use href="#pl" transform="translate(430 312) scale(1.0)"/><use href="#pl" transform="translate(510 312) scale(1.0)"/><use href="#pl" transform="translate(40 372) scale(1.3)"/><use href="#pl" transform="translate(144 372) scale(1.3)"/><use href="#pl" transform="translate(248 372) scale(1.3)"/><use href="#pl" transform="translate(352 372) scale(1.3)"/><use href="#pl" transform="translate(456 372) scale(1.3)"/>
+<rect x="150" y="262" width="76" height="70" rx="6" fill="#22b35a" fill-opacity=".14" stroke="#22b35a" stroke-width="3"/>
+<rect x="318" y="320" width="96" height="86" rx="6" fill="#e5483b" fill-opacity=".16" stroke="#e5483b" stroke-width="3"/>
+<circle cx="352" cy="352" r="5" fill="#7a2a12"/><circle cx="372" cy="340" r="4" fill="#7a2a12"/><circle cx="364" cy="368" r="3.500" fill="#7a2a12"/>
+<rect class="scan" x="0" y="0" width="520" height="5" fill="#b8e45a" opacity=".9"/>
+</svg></div>
+</section>
+
+<div class="grid4"><div class="card feat"><span class="fi">🌿</span><h3 data-i="f1"></h3></div><div class="card feat"><span class="fi">🔬</span><h3 data-i="f2"></h3></div><div class="card feat"><span class="fi">🧊</span><h3 data-i="f3"></h3></div><div class="card feat"><span class="fi">🗣️</span><h3 data-i="f4"></h3></div></div>
+
+<div class="flow"><div><b>1</b><span data-i="st1"></span></div><div><b>2</b><span data-i="st2"></span></div><div><b>3</b><span data-i="st3"></span></div><div><b>4</b><span data-i="st4"></span></div></div>
+<div class="warn" data-i="proto"></div>
+</div>
+
+<!-- SCAN -->
+<div class="pg" id="p-scan" hidden>
+<div class="banner"><div><h1 data-i="sT"></h1><p data-i="sS"></p></div>
+<div class="steps"><span class="on"><b>1</b><i data-i="st1"></i></span><span><b>2</b><i data-i="st2"></i></span><span><b>3</b><i data-i="st3"></i></span><span><b>4</b><i data-i="st4"></i></span></div></div>
+
+<div class="split">
+<div class="hub">
+<div class="grid2"><div class="card big" id="dUp"><div class="ic">🖼️</div><button class="btn" id="bUp" data-i="upload"></button><p class="mut" data-i="drop"></p></div>
+<div class="card big" id="dCam"><div class="ic">📸</div><button class="btn l" id="bCam" data-i="cam"></button><p class="mut" data-i="camh"></p></div></div>
+<input type="file" id="file" accept="image/jpeg,image/png" hidden>
+<div class="card" id="camBox" hidden><video id="vid" autoplay playsinline muted></video><div class="actions"><button class="btn" id="bCap" data-i="capture"></button><button class="btn l" id="bSw" data-i="switch"></button></div></div>
+<div class="card" id="pvBox" hidden><div class="imgwrap"><img id="prev"></div><div class="actions"><button class="btn" id="analyze" data-i="analyze"></button><button class="btn l" id="bRm">✕</button></div></div>
+<div class="warn" id="msg" hidden></div>
+</div>
+<aside class="card guide"><b data-i="legend"></b><div class="legend"><span><i style="background:var(--ok)"></i><u data-i="healthy"></u></span><span><i style="background:var(--y)"></i><u data-i="unc"></u></span><span><i style="background:var(--r)"></i><u data-i="affected"></u></span></div><span class="chip">☀️ <u data-i="tip1"></u></span><span class="chip">🎯 <u data-i="tip2"></u></span><span class="chip">🔍 <u data-i="tip3"></u></span></aside>
+</div>
+
+<div id="res" hidden>
+<h2 class="rh" data-i="st3"></h2>
+<div class="warn" data-i="proto"></div>
+<div class="rgrid">
+<div class="card photo"><div class="phead"><button class="btn l" id="bSp" data-i="spots"></button></div><canvas id="out"></canvas></div>
+<div class="stats"><div class="card stat t"><span data-i="total"></span><b class="n" id="cT"></b></div><div class="card stat h"><span data-i="healthy"></span><b class="n" id="cH"></b><small id="pH"></small></div><div class="card stat a"><span data-i="affected"></span><b class="n" id="cA"></b><small id="pA"></small></div><div class="card stat u"><span data-i="unc"></span><b class="n" id="cU"></b><small id="pU"></small></div><div class="card stat t" style="text-align:center"><span data-i="score"></span><div class="ring" id="ring"><i id="sc"></i></div></div></div>
+</div>
+<div class="card sec3d"><h2 data-i="td"></h2><div id="w3"><canvas id="gl"></canvas><canvas id="ov"></canvas><div class="zc"><button class="btn" id="zi">+</button><button class="btn" id="zo">−</button><button class="btn l" id="zr">⟲</button><button class="btn l" id="zt">⬒</button></div></div><div class="warn" data-i="n3d"></div></div>
+<div class="card" id="det" hidden><h2 id="dN"></h2><div class="grid"><canvas id="cr1" style="width:100%"></canvas><canvas id="cr2" style="width:100%"></canvas></div><p><b data-i="conf"></b>: <span id="dP"></span></p><p><b data-i="sym"></b>: <span id="dS"></span></p><p><b data-i="act"></b>: <span id="dA"></span></p><p><b data-i="spr"></b>:</p><div id="dSp"></div><div class="warn" data-i="safe"></div><button class="btn l" id="dSpk" data-i="speak"></button></div>
+<div class="dock"><button class="btn" id="bSave" data-i="save"></button><button class="btn l" id="bPrint" data-i="print"></button><button class="btn l" id="bShare" data-i="share"></button></div>
+</div></div>
+
+<!-- LIBRARY / REPORTS / ASSISTANT -->
+<div class="pg" id="p-lib" hidden><h2 class="ptitle" data-e="📚" data-i="lib"></h2><div id="libL"></div></div>
+<div class="pg" id="p-rep" hidden><h2 class="ptitle" data-e="📄" data-i="rep"></h2><div id="repL"></div></div>
+<div class="pg" id="p-ast" hidden><h2 class="ptitle" data-e="🎙️" data-i="ast"></h2>
+<div class="card chatwrap"><div class="chathead"><span class="av">🌱</span><div><b>AgriShield</b><small>● <span data-i="ready"></span></small></div></div>
+<div class="chat" id="chat"></div><div class="qc" id="qc"></div>
+<div class="row"><button class="btn l" id="mic" data-i="sp"></button><input id="ask"><button class="btn" id="send" data-i="send"></button></div></div></div>
+<div id="toast"></div><div id="printArea"></div>
+
+<script>const T={
+en:{home:"Home",scan:"Scan Field",lib:"Disease Library",rep:"Reports",ast:"Assistant",h1:"Your Farm. Your AI. Your Control.",sub:"Scan your crops, identify diseases and protect your harvest – even without internet.",start:"Get Started",upload:"Upload Farm Image",cam:"Open Live Camera",analyze:"Analyze My Farm",capture:"Capture",switch:"Switch camera",total:"Total plants",healthy:"Healthy",affected:"Possibly diseased",unc:"Uncertain",score:"Field health",td:"3D field view (drag to rotate, pinch/scroll to zoom, tap a plant)",conf:"Affected leaf area",sym:"Symptoms",act:"Recommended next step",save:"Save report",print:"Print / Save PDF",ask:"Ask a question…",send:"Send",sp:"Speak",speak:"Listen",offOn:"OFFLINE MODE ACTIVE",onl:"Online",ready:"Offline AI Ready",blur:"Photo is blurry. Please retake it in good light.",nogreen:"No plants found. Please upload a photo of a crop field.",proto:"PROTOTYPE: colour-based analysis, not a trained disease model. Verify with an agriculture expert.",empty:"Nothing saved yet.",nov:"Voice for this language is not available on this phone.",unc2:"Needs closer inspection. Take a close-up photo of the leaves or ask an agriculture officer.",none:"No visible symptoms",view:"Open",del:"Delete",pick:"Tap a plant first.",hint:"Ask: which plants are affected? what disease? what is the solution?"},
+hi:{home:"होम",scan:"खेत स्कैन करें",lib:"रोग जानकारी",rep:"रिपोर्ट",ast:"सहायक",h1:"आपका खेत। आपका AI। आपका नियंत्रण।",sub:"अपनी फसल स्कैन करें, रोग पहचानें और अपनी उपज बचाएं – बिना इंटरनेट के भी।",start:"शुरू करें",upload:"खेत की फोटो अपलोड करें",cam:"कैमरा खोलें",analyze:"मेरा खेत जांचें",capture:"फोटो लें",switch:"कैमरा बदलें",total:"कुल पौधे",healthy:"स्वस्थ",affected:"संभावित रोगी",unc:"अनिश्चित",score:"खेत का स्वास्थ्य",td:"3D खेत दृश्य (घुमाने के लिए खींचें, ज़ूम के लिए पिंच करें, पौधे को छुएं)",conf:"प्रभावित पत्ती क्षेत्र",sym:"लक्षण",act:"सुझाया गया अगला कदम",save:"रिपोर्ट सहेजें",print:"प्रिंट / PDF सहेजें",ask:"प्रश्न पूछें…",send:"भेजें",sp:"बोलें",speak:"सुनें",offOn:"ऑफलाइन मोड चालू",onl:"ऑनलाइन",ready:"ऑफलाइन AI तैयार",blur:"फोटो धुंधली है। कृपया अच्छी रोशनी में दोबारा लें।",nogreen:"कोई पौधा नहीं मिला। कृपया फसल के खेत की फोटो दें।",proto:"प्रोटोटाइप: रंग आधारित जांच, प्रशिक्षित रोग मॉडल नहीं। कृषि विशेषज्ञ से पुष्टि करें।",empty:"अभी कुछ सहेजा नहीं गया।",nov:"इस भाषा की आवाज़ इस फोन में उपलब्ध नहीं है।",unc2:"नज़दीक से जांच जरूरी है। पत्तियों की पास से फोटो लें या कृषि अधिकारी से पूछें।",none:"कोई लक्षण नहीं दिखे",view:"खोलें",del:"हटाएं",pick:"पहले किसी पौधे को छुएं।",hint:"पूछें: कौन से पौधे प्रभावित हैं? कौन सा रोग? समाधान क्या है?"},
+kn:{home:"ಮುಖಪುಟ",scan:"ಹೊಲ ಸ್ಕ್ಯಾನ್",lib:"ರೋಗ ಮಾಹಿತಿ",rep:"ವರದಿಗಳು",ast:"ಸಹಾಯಕ",h1:"ನಿಮ್ಮ ಹೊಲ. ನಿಮ್ಮ AI. ನಿಮ್ಮ ನಿಯಂತ್ರಣ.",sub:"ನಿಮ್ಮ ಬೆಳೆಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ರೋಗ ಗುರುತಿಸಿ, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ನಿಮ್ಮ ಫಸಲನ್ನು ರಕ್ಷಿಸಿ.",start:"ಪ್ರಾರಂಭಿಸಿ",upload:"ಹೊಲದ ಫೋಟೋ ಅಪ್‌ಲೋಡ್",cam:"ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ",analyze:"ನನ್ನ ಹೊಲ ವಿಶ್ಲೇಷಿಸಿ",capture:"ಫೋಟೋ ತೆಗೆಯಿರಿ",switch:"ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",total:"ಒಟ್ಟು ಗಿಡಗಳು",healthy:"ಆರೋಗ್ಯಕರ",affected:"ರೋಗ ಸಾಧ್ಯತೆ",unc:"ಖಚಿತವಿಲ್ಲ",score:"ಹೊಲದ ಆರೋಗ್ಯ",td:"3D ಹೊಲ ನೋಟ (ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ, ಜೂಮ್ ಮಾಡಿ, ಗಿಡ ಒತ್ತಿ)",conf:"ಬಾಧಿತ ಎಲೆ ಪ್ರದೇಶ",sym:"ಲಕ್ಷಣಗಳು",act:"ಶಿಫಾರಸು ಮಾಡಿದ ಮುಂದಿನ ಹೆಜ್ಜೆ",save:"ವರದಿ ಉಳಿಸಿ",print:"ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ",ask:"ಪ್ರಶ್ನೆ ಕೇಳಿ…",send:"ಕಳುಹಿಸಿ",sp:"ಮಾತನಾಡಿ",speak:"ಕೇಳಿ",offOn:"ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಸಕ್ರಿಯ",onl:"ಆನ್‌ಲೈನ್",ready:"ಆಫ್‌ಲೈನ್ AI ಸಿದ್ಧ",blur:"ಫೋಟೋ ಮಂದವಾಗಿದೆ. ಉತ್ತಮ ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ತೆಗೆಯಿರಿ.",nogreen:"ಗಿಡಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಬೆಳೆ ಹೊಲದ ಫೋಟೋ ನೀಡಿ.",proto:"ಮಾದರಿ ಆವೃತ್ತಿ: ಬಣ್ಣ ಆಧಾರಿತ ವಿಶ್ಲೇಷಣೆ, ತರಬೇತಿ ಪಡೆದ ರೋಗ ಮಾದರಿ ಅಲ್ಲ. ಕೃಷಿ ತಜ್ಞರಿಂದ ಖಚಿತಪಡಿಸಿ.",empty:"ಇನ್ನೂ ಏನೂ ಉಳಿಸಿಲ್ಲ.",nov:"ಈ ಭಾಷೆಯ ಧ್ವನಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ.",unc2:"ಹತ್ತಿರದಿಂದ ಪರಿಶೀಲನೆ ಬೇಕು. ಎಲೆಗಳ ಕ್ಲೋಸ್‌ಅಪ್ ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ.",none:"ಯಾವುದೇ ಲಕ್ಷಣ ಕಂಡಿಲ್ಲ",view:"ತೆರೆಯಿರಿ",del:"ಅಳಿಸಿ",pick:"ಮೊದಲು ಒಂದು ಗಿಡ ಒತ್ತಿ.",hint:"ಕೇಳಿ: ಯಾವ ಗಿಡಗಳು ಬಾಧಿತ? ಯಾವ ರೋಗ? ಪರಿಹಾರ ಏನು?"},
+te:{home:"హోమ్",scan:"పొలం స్కాన్",lib:"వ్యాధి సమాచారం",rep:"నివేదికలు",ast:"సహాయకుడు",h1:"మీ పొలం. మీ AI. మీ నియంత్రణ.",sub:"మీ పంటలను స్కాన్ చేయండి, వ్యాధులను గుర్తించండి, ఇంటర్నెట్ లేకపోయినా మీ పంటను కాపాడుకోండి.",start:"ప్రారంభించండి",upload:"పొలం ఫోటో అప్‌లోడ్",cam:"కెమెరా తెరవండి",analyze:"నా పొలాన్ని విశ్లేషించు",capture:"ఫోటో తీయండి",switch:"కెమెరా మార్చండి",total:"మొత్తం మొక్కలు",healthy:"ఆరోగ్యంగా",affected:"వ్యాధి అవకాశం",unc:"నిర్ధారణ లేదు",score:"పొలం ఆరోగ్యం",td:"3D పొలం వీక్షణ (తిప్పడానికి లాగండి, జూమ్ చేయండి, మొక్కను తాకండి)",conf:"ప్రభావిత ఆకు ప్రాంతం",sym:"లక్షణాలు",act:"సూచించిన తదుపరి చర్య",save:"నివేదిక సేవ్",print:"ప్రింట్ / PDF సేవ్",ask:"ప్రశ్న అడగండి…",send:"పంపు",sp:"మాట్లాడండి",speak:"వినండి",offOn:"ఆఫ్‌లైన్ మోడ్ యాక్టివ్",onl:"ఆన్‌లైన్",ready:"ఆఫ్‌లైన్ AI సిద్ధం",blur:"ఫోటో అస్పష్టంగా ఉంది. మంచి వెలుతురులో మళ్లీ తీయండి.",nogreen:"మొక్కలు కనిపించలేదు. పంట పొలం ఫోటో ఇవ్వండి.",proto:"ప్రోటోటైప్: రంగు ఆధారిత విశ్లేషణ, శిక్షణ పొందిన వ్యాధి మోడల్ కాదు. వ్యవసాయ నిపుణునితో నిర్ధారించుకోండి.",empty:"ఇంకా ఏమీ సేవ్ కాలేదు.",nov:"ఈ భాష వాయిస్ ఈ ఫోన్‌లో అందుబాటులో లేదు.",unc2:"దగ్గరగా పరిశీలించాలి. ఆకుల క్లోజప్ ఫోటో తీయండి లేదా వ్యవసాయ అధికారిని అడగండి.",none:"లక్షణాలు కనిపించలేదు",view:"తెరవండి",del:"తొలగించు",pick:"ముందు ఒక మొక్కను తాకండి.",hint:"అడగండి: ఏ మొక్కలు ప్రభావితం? ఏ వ్యాధి? పరిష్కారం ఏమిటి?"}};
+
+Object.assign(T.en,{td:"3D view of YOUR photo (drag = rotate, pinch / scroll = zoom, two fingers = move, tap a plant)",n3d:"Your real photo is draped on an estimated relief (taller where plants are green). One photo cannot show hidden sides; for a true 3D model take several photos from different angles.",spr:"Spray / medicine options",safe:"Safety: buy only from a licensed shop, read the label for your crop, wear gloves and a mask, and keep the waiting period before harvest. Confirm with your agriculture officer (Krishi Vigyan Kendra) first. This app cannot confirm a disease from colour alone.",nov:"This device has no voice for this language. Install it: Settings → Language → Text-to-speech, then download the voice.",hint:"Ask: which plants are affected? what disease? which spray / medicine? what is the solution?"});
+Object.assign(T.hi,{td:"आपकी फोटो का 3D दृश्य (घुमाने के लिए खींचें, ज़ूम के लिए पिंच/स्क्रॉल, दो उंगलियों से खिसकाएं, पौधे को छुएं)",n3d:"आपकी असली फोटो अनुमानित उभार पर चढ़ाई गई है (हरे पौधों वाली जगह ऊंची)। एक फोटो से छिपे हिस्से नहीं दिखते; असली 3D के लिए अलग-अलग कोणों से कई फोटो लें।",spr:"छिड़काव / दवा विकल्प",safe:"सुरक्षा: केवल लाइसेंस वाली दुकान से खरीदें, अपनी फसल के लिए लेबल पढ़ें, दस्ताने और मास्क पहनें, कटाई से पहले का प्रतीक्षा समय रखें। पहले कृषि अधिकारी (कृषि विज्ञान केंद्र) से पुष्टि करें। यह ऐप केवल रंग से रोग की पुष्टि नहीं कर सकता।",nov:"इस डिवाइस में इस भाषा की आवाज़ नहीं है। इंस्टॉल करें: सेटिंग्स → भाषा → टेक्स्ट-टू-स्पीच, फिर आवाज़ डाउनलोड करें।",hint:"पूछें: कौन से पौधे प्रभावित हैं? कौन सा रोग? कौन सी दवा / छिड़काव? समाधान क्या है?"});
+Object.assign(T.kn,{td:"ನಿಮ್ಮ ಫೋಟೋದ 3D ನೋಟ (ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ, ಜೂಮ್‌ಗೆ ಪಿಂಚ್/ಸ್ಕ್ರಾಲ್, ಎರಡು ಬೆರಳಿನಿಂದ ಸರಿಸಿ, ಗಿಡ ಒತ್ತಿ)",n3d:"ನಿಮ್ಮ ನಿಜವಾದ ಫೋಟೋವನ್ನು ಅಂದಾಜು ಎತ್ತರದ ಮೇಲ್ಮೈಗೆ ಹೊದಿಸಲಾಗಿದೆ (ಹಸಿರು ಗಿಡ ಇರುವಲ್ಲಿ ಎತ್ತರ). ಒಂದು ಫೋಟೋದಿಂದ ಮರೆಯಾದ ಭಾಗ ಕಾಣುವುದಿಲ್ಲ; ನಿಜವಾದ 3D ಗಾಗಿ ಬೇರೆ ಬೇರೆ ಕೋನಗಳಿಂದ ಹಲವು ಫೋಟೋ ತೆಗೆಯಿರಿ.",spr:"ಸಿಂಪಡಣೆ / ಔಷಧ ಆಯ್ಕೆಗಳು",safe:"ಸುರಕ್ಷತೆ: ಪರವಾನಗಿ ಇರುವ ಅಂಗಡಿಯಿಂದಲೇ ಖರೀದಿಸಿ, ನಿಮ್ಮ ಬೆಳೆಗೆ ಲೇಬಲ್ ಓದಿ, ಕೈಗವಸು ಮತ್ತು ಮಾಸ್ಕ್ ಧರಿಸಿ, ಕೊಯ್ಲಿನ ಮೊದಲು ಕಾಯುವ ಅವಧಿ ಪಾಲಿಸಿ. ಮೊದಲು ಕೃಷಿ ಅಧಿಕಾರಿ (ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ) ಬಳಿ ಖಚಿತಪಡಿಸಿ. ಈ ಆ್ಯಪ್ ಬಣ್ಣದಿಂದ ಮಾತ್ರ ರೋಗ ಖಚಿತಪಡಿಸಲಾಗದು.",nov:"ಈ ಸಾಧನದಲ್ಲಿ ಈ ಭಾಷೆಯ ಧ್ವನಿ ಇಲ್ಲ. ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ: ಸೆಟ್ಟಿಂಗ್ಸ್ → ಭಾಷೆ → ಟೆಕ್ಸ್ಟ್-ಟು-ಸ್ಪೀಚ್, ನಂತರ ಧ್ವನಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",hint:"ಕೇಳಿ: ಯಾವ ಗಿಡಗಳು ಬಾಧಿತ? ಯಾವ ರೋಗ? ಯಾವ ಔಷಧ / ಸಿಂಪಡಣೆ? ಪರಿಹಾರ ಏನು?"});
+Object.assign(T.te,{td:"మీ ఫోటో 3D వీక్షణ (తిప్పడానికి లాగండి, జూమ్‌కు పించ్/స్క్రోల్, రెండు వేళ్లతో జరపండి, మొక్కను తాకండి)",n3d:"మీ అసలు ఫోటోను అంచనా ఎత్తు ఉపరితలంపై కప్పాం (ఆకుపచ్చ మొక్కలున్న చోట ఎత్తు). ఒక ఫోటో నుండి కనబడని భాగాలు తెలియవు; నిజమైన 3D కోసం వేర్వేరు కోణాల నుండి అనేక ఫోటోలు తీయండి.",spr:"పిచికారీ / మందుల ఎంపికలు",safe:"భద్రత: లైసెన్స్ ఉన్న దుకాణంలోనే కొనండి, మీ పంటకు లేబుల్ చదవండి, చేతి గ్లౌజులు, మాస్క్ ధరించండి, కోతకు ముందు వేచి ఉండే కాలం పాటించండి. ముందు వ్యవసాయ అధికారి (కృషి విజ్ఞాన కేంద్రం)తో నిర్ధారించుకోండి. ఈ యాప్ రంగు ఆధారంగా మాత్రమే వ్యాధిని నిర్ధారించలేదు.",nov:"ఈ పరికరంలో ఈ భాష వాయిస్ లేదు. ఇన్‌స్టాల్ చేయండి: సెట్టింగ్స్ → భాష → టెక్స్ట్-టు-స్పీచ్, తర్వాత వాయిస్ డౌన్‌లోడ్ చేయండి.",hint:"అడగండి: ఏ మొక్కలు ప్రభావితం? ఏ వ్యాధి? ఏ మందు / పిచికారీ? పరిష్కారం ఏమిటి?"});
+
+Object.assign(T.en,{sT:"Scan your field",sS:"Add a clear photo. AgriShield finds the plants, marks the problems and tells you what to do.",drop:"Tap here or drag and drop a photo",camh:"Take a photo now",st1:"Add photo",st2:"Analyze",st3:"See results",st4:"Listen & share",tip1:"Use daylight",tip2:"Keep leaves in focus",tip3:"Take close-ups of spots",f1:"AI scanning",f2:"Disease detection",f3:"3D photo view",f4:"4 languages",legend:"What the colours mean",share:"Share",spots:"Show affected spots",copied:"Report text copied. Paste it in WhatsApp or SMS.",onv:"Using online voice (needs internet)",opts:"Commonly used options. Dose = per litre of water (L). Use only a product registered for your crop and follow the label:",prev:"Prevention: use clean seed, keep space between plants, water at the base and not on leaves, remove sick leaves, rotate crops, and check the field every week."});
+Object.assign(T.hi,{sT:"अपना खेत स्कैन करें",sS:"साफ़ फोटो जोड़ें। AgriShield पौधे ढूंढता है, समस्याएं चिह्नित करता है और बताता है कि क्या करना है।",drop:"यहां दबाएं या फोटो खींचकर छोड़ें",camh:"अभी फोटो लें",st1:"फोटो जोड़ें",st2:"जांच करें",st3:"नतीजे देखें",st4:"सुनें और शेयर करें",tip1:"दिन की रोशनी में लें",tip2:"पत्तियां साफ़ दिखें",tip3:"धब्बों की पास से फोटो लें",f1:"AI स्कैनिंग",f2:"रोग पहचान",f3:"3D फोटो दृश्य",f4:"4 भाषाएं",legend:"रंगों का मतलब",share:"शेयर करें",spots:"प्रभावित धब्बे दिखाएं",copied:"रिपोर्ट का टेक्स्ट कॉपी हो गया। WhatsApp या SMS में पेस्ट करें।",onv:"ऑनलाइन आवाज़ (इंटरनेट चाहिए)",opts:"आमतौर पर इस्तेमाल होने वाले विकल्प। मात्रा = प्रति लीटर पानी (L)। केवल अपनी फसल के लिए पंजीकृत उत्पाद लें और लेबल देखें:",prev:"बचाव: साफ बीज लें, पौधों के बीच जगह रखें, पानी जड़ में दें पत्तियों पर नहीं, बीमार पत्तियां हटाएं, फसल चक्र अपनाएं और हर हफ्ते खेत देखें।"});
+Object.assign(T.kn,{sT:"ನಿಮ್ಮ ಹೊಲ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",sS:"ಸ್ಪಷ್ಟ ಫೋಟೋ ಸೇರಿಸಿ. AgriShield ಗಿಡಗಳನ್ನು ಹುಡುಕಿ, ಸಮಸ್ಯೆ ಗುರುತಿಸಿ, ಏನು ಮಾಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ.",drop:"ಇಲ್ಲಿ ಒತ್ತಿ ಅಥವಾ ಫೋಟೋ ಎಳೆದು ಬಿಡಿ",camh:"ಈಗಲೇ ಫೋಟೋ ತೆಗೆಯಿರಿ",st1:"ಫೋಟೋ ಸೇರಿಸಿ",st2:"ವಿಶ್ಲೇಷಿಸಿ",st3:"ಫಲಿತಾಂಶ ನೋಡಿ",st4:"ಕೇಳಿ ಮತ್ತು ಹಂಚಿ",tip1:"ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ ತೆಗೆಯಿರಿ",tip2:"ಎಲೆಗಳು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಲಿ",tip3:"ಚುಕ್ಕೆಗಳ ಕ್ಲೋಸ್‌ಅಪ್ ತೆಗೆಯಿರಿ",f1:"AI ಸ್ಕ್ಯಾನಿಂಗ್",f2:"ರೋಗ ಪತ್ತೆ",f3:"3D ಫೋಟೋ ನೋಟ",f4:"4 ಭಾಷೆಗಳು",legend:"ಬಣ್ಣಗಳ ಅರ್ಥ",share:"ಹಂಚಿ",spots:"ಬಾಧಿತ ಚುಕ್ಕೆ ತೋರಿಸಿ",copied:"ವರದಿ ಪಠ್ಯ ನಕಲಾಗಿದೆ. WhatsApp ಅಥವಾ SMS ನಲ್ಲಿ ಅಂಟಿಸಿ.",onv:"ಆನ್‌ಲೈನ್ ಧ್ವನಿ (ಇಂಟರ್ನೆಟ್ ಬೇಕು)",opts:"ಸಾಮಾನ್ಯವಾಗಿ ಬಳಸುವ ಆಯ್ಕೆಗಳು. ಪ್ರಮಾಣ = ಪ್ರತಿ ಲೀಟರ್ ನೀರಿಗೆ (L). ನಿಮ್ಮ ಬೆಳೆಗೆ ನೋಂದಾಯಿತ ಉತ್ಪನ್ನ ಮಾತ್ರ ಬಳಸಿ, ಲೇಬಲ್ ಅನುಸರಿಸಿ:",prev:"ತಡೆಗಟ್ಟುವಿಕೆ: ಶುದ್ಧ ಬೀಜ ಬಳಸಿ, ಗಿಡಗಳ ನಡುವೆ ಅಂತರ ಇಡಿ, ಬುಡಕ್ಕೆ ನೀರು ಹಾಕಿ ಎಲೆಗೆ ಅಲ್ಲ, ರೋಗದ ಎಲೆ ತೆಗೆಯಿರಿ, ಬೆಳೆ ಬದಲಾವಣೆ ಮಾಡಿ, ಪ್ರತಿ ವಾರ ಹೊಲ ಪರಿಶೀಲಿಸಿ."});
+Object.assign(T.te,{sT:"మీ పొలాన్ని స్కాన్ చేయండి",sS:"స్పష్టమైన ఫోటో జోడించండి. AgriShield మొక్కలను కనుగొని, సమస్యలను గుర్తించి, ఏమి చేయాలో చెబుతుంది.",drop:"ఇక్కడ నొక్కండి లేదా ఫోటో లాగి వదలండి",camh:"ఇప్పుడే ఫోటో తీయండి",st1:"ఫోటో జోడించండి",st2:"విశ్లేషించండి",st3:"ఫలితాలు చూడండి",st4:"వినండి & షేర్ చేయండి",tip1:"పగటి వెలుతురులో తీయండి",tip2:"ఆకులు స్పష్టంగా కనిపించాలి",tip3:"మచ్చల క్లోజప్ తీయండి",f1:"AI స్కానింగ్",f2:"వ్యాధి గుర్తింపు",f3:"3D ఫోటో వీక్షణ",f4:"4 భాషలు",legend:"రంగుల అర్థం",share:"షేర్",spots:"ప్రభావిత మచ్చలు చూపండి",copied:"నివేదిక టెక్స్ట్ కాపీ అయింది. WhatsApp లేదా SMSలో పేస్ట్ చేయండి.",onv:"ఆన్‌లైన్ వాయిస్ (ఇంటర్నెట్ కావాలి)",opts:"సాధారణంగా వాడే ఎంపికలు. మోతాదు = లీటరు నీటికి (L). మీ పంటకు నమోదైన ఉత్పత్తిని మాత్రమే వాడండి, లేబుల్ పాటించండి:",prev:"నివారణ: శుభ్రమైన విత్తనం వాడండి, మొక్కల మధ్య ఖాళీ ఉంచండి, ఆకులపై కాకుండా మొదలుకు నీరు పోయండి, జబ్బు ఆకులు తీసివేయండి, పంట మార్పిడి చేయండి, ప్రతి వారం పొలం చూడండి."});
+Object.assign(T.en,{q1:"Which plants are affected?",q2:"What disease is it?",q3:"Which spray / medicine?",q4:"What is the solution?"});
+Object.assign(T.hi,{q1:"कौन से पौधे प्रभावित हैं?",q2:"कौन सा रोग है?",q3:"कौन सी दवा / छिड़काव?",q4:"समाधान क्या है?"});
+Object.assign(T.kn,{q1:"ಯಾವ ಗಿಡಗಳು ಬಾಧಿತ?",q2:"ಯಾವ ರೋಗ?",q3:"ಯಾವ ಔಷಧ / ಸಿಂಪಡಣೆ?",q4:"ಪರಿಹಾರ ಏನು?"});
+Object.assign(T.te,{q1:"ఏ మొక్కలు ప్రభావితం?",q2:"ఏ వ్యాధి?",q3:"ఏ మందు / పిచికారీ?",q4:"పరిష్కారం ఏమిటి?"});
+const KB=[
+{re:/insect|pest|whitefly|aphid|caterpillar|worm|virus|bug|कीट|माहू|इल्ली|वायरस|ಕೀಟ|ಹೇನು|ವೈರಸ್|ಹುಳು|పురుగు|పేను|వైరస్|తెల్లదోమ/,t:{en:"Insects and virus carriers (whitefly, aphids, caterpillars)",hi:"कीट (सफेद मक्खी, माहू, इल्ली)",kn:"ಕೀಟಗಳು (ಬಿಳಿ ನೊಣ, ಹೇನು, ಕಂಬಳಿ ಹುಳು)",te:"పురుగులు (తెల్లదోమ, పేనుబంక, గొంగళి)"},p:["Neem oil – 3–5 ml/L + a drop of soap","Imidacloprid 17.8% SL – 0.3 ml/L (sucking pests)","Emamectin benzoate 5% SG – 0.4 g/L (caterpillars)","Yellow sticky traps for whitefly"]},
+{re:/mildew|powder|चूर्ण|बूज|ಬೂದಿ|ಬೂಜು|బూడిద|డౌనీ/,t:{en:"Powdery / downy mildew (white or grey powder)",hi:"चूर्णिल / मृदुरोमिल आसिता (सफेद पाउडर)",kn:"ಬೂದಿ ರೋಗ / ಬೂಜು ರೋಗ (ಬಿಳಿ ಪುಡಿ)",te:"బూడిద / డౌనీ తెగులు (తెల్లని పొడి)"},p:["Wettable sulphur 80% WP – 2–3 g/L (powdery mildew, not in very hot sun)","Hexaconazole 5% EC – 2 ml/L (powdery mildew)","Metalaxyl + Mancozeb 72% WP – 2.5 g/L (downy mildew)"]},
+{re:/bacter|जीवाणु|ಬ್ಯಾಕ್ಟೀರಿಯಾ|బ్యాక్టీరియా/,t:{en:"Bacterial leaf spot / blight",hi:"जीवाणु पत्ती धब्बा / झुलसा",kn:"ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ / ಅಂಗಮಾರಿ",te:"బ్యాక్టీరియా ఆకు మచ్చ / తెగులు"},p:["Copper oxychloride 50% WP – 3 g/L","Streptocycline (streptomycin + tetracycline) – only the dose on the label","Remove and destroy infected plants; do not water over the leaves"]},
+{re:/yellow|nutrient|deficien|fertili|urea|npk|पीला|पीलापन|खाद|पोषक|ಹಳದಿ|ಪೋಷಕ|ಗೊಬ್ಬರ|పసుపు|పోషక|ఎరువు/,t:{en:"Yellow leaves (nutrient lack)",hi:"पीली पत्तियां (पोषक तत्व की कमी)",kn:"ಹಳದಿ ಎಲೆ (ಪೋಷಕಾಂಶ ಕೊರತೆ)",te:"పసుపు ఆకులు (పోషకాల లోపం)"},p:["19:19:19 NPK – 5 g/L","Urea – 10 g/L (1%)","Zinc sulphate – 5 g/L","Ferrous sulphate – 5 g/L","Micronutrient mixture – dose on the label"]},
+{re:/fung|fugl|fugn|blight|spot|rust|rot|mold|mould|फफूंद|फफूँद|धब्बा|झुलसा|शिलींध्र|ಶಿಲೀಂಧ್ರ|ಫಂಗಸ್|ಚುಕ್ಕೆ|ಅಂಗಮಾರಿ|శిలీంధ్ర|ఫంగస్|మచ్చ|తెగులు/,t:{en:"Fungal infection (leaf spot, blight, rust)",hi:"फफूंद रोग (पत्ती धब्बा, झुलसा, रस्ट)",kn:"ಶಿಲೀಂಧ್ರ ರೋಗ (ಎಲೆ ಚುಕ್ಕೆ, ಅಂಗಮಾರಿ, ತುಕ್ಕು)",te:"శిలీంధ్ర వ్యాధి (ఆకు మచ్చ, ఎండు తెగులు, తుప్పు)"},p:["Mancozeb 75% WP – 2–2.5 g/L","Copper oxychloride 50% WP – 2.5–3 g/L","Chlorothalonil 75% WP – 2 g/L","Propiconazole 25% EC – 1 ml/L (rust)","Bio: Trichoderma, Pseudomonas fluorescens – dose on the label"]}];
+const kbText=k=>k.t[L]+'\n'+t('opts')+'\n'+k.p.map(x=>'• '+x).join('\n')+'\n\n'+t('safe');
+// Local disease library (edit/extend; have an agriculture expert verify)
+const D={
+spot:{n:{en:"Possible leaf spot / blight",hi:"संभावित पत्ती धब्बा / झुलसा",kn:"ಎಲೆ ಚುಕ್ಕೆ / ಅಂಗಮಾರಿ ಸಾಧ್ಯತೆ",te:"ఆకు మచ్చ / ఎండు తెగులు అవకాశం"},
+s:{en:"Brown or dark spots on leaves, sometimes with yellow rings.",hi:"पत्तियों पर भूरे या काले धब्बे, कभी पीले घेरे के साथ।",kn:"ಎಲೆಗಳ ಮೇಲೆ ಕಂದು ಅಥವಾ ಕಪ್ಪು ಚುಕ್ಕೆಗಳು, ಕೆಲವೊಮ್ಮೆ ಹಳದಿ ಉಂಗುರ.",te:"ఆకులపై గోధుమ లేదా నల్ల మచ్చలు, కొన్నిసార్లు పసుపు వలయాలతో."},
+a:{en:"Remove badly affected leaves, avoid wetting leaves when watering, and show a sample to your local agriculture officer before spraying anything.",hi:"ज्यादा प्रभावित पत्तियां हटाएं, पानी देते समय पत्तियां न भिगोएं, और कोई दवा छिड़कने से पहले स्थानीय कृषि अधिकारी को नमूना दिखाएं।",kn:"ಹೆಚ್ಚು ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ, ನೀರು ಹಾಕುವಾಗ ಎಲೆ ತೇವ ಮಾಡಬೇಡಿ, ಏನನ್ನಾದರೂ ಸಿಂಪಡಿಸುವ ಮೊದಲು ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಗೆ ಮಾದರಿ ತೋರಿಸಿ.",te:"ఎక్కువ ప్రభావితమైన ఆకులను తీసివేయండి, నీరు పోసేటప్పుడు ఆకులను తడపకండి, ఏదైనా పిచికారీ చేసే ముందు స్థానిక వ్యవసాయ అధికారికి నమూనా చూపండి."}},
+yel:{n:{en:"Possible yellowing (nutrient / water stress or virus)",hi:"संभावित पीलापन (पोषक तत्व / पानी की कमी या वायरस)",kn:"ಹಳದಿ ಬಣ್ಣ ಸಾಧ್ಯತೆ (ಪೋಷಕಾಂಶ / ನೀರಿನ ಒತ್ತಡ ಅಥವಾ ವೈರಸ್)",te:"పసుపు రంగు అవకాశం (పోషక / నీటి ఒత్తిడి లేదా వైరస్)"},
+s:{en:"Leaves turning pale yellow, from the edges or all over.",hi:"पत्तियां किनारों से या पूरी तरह हल्की पीली पड़ना।",kn:"ಎಲೆಗಳು ಅಂಚಿನಿಂದ ಅಥವಾ ಪೂರ್ತಿ ತಿಳಿ ಹಳದಿಯಾಗುವುದು.",te:"ఆకులు అంచుల నుండి లేదా మొత్తం లేత పసుపుగా మారడం."},
+a:{en:"Check soil moisture and drainage, look for insects under leaves, and ask your agriculture officer about a soil test.",hi:"मिट्टी की नमी और जल निकासी जांचें, पत्तियों के नीचे कीट देखें, और मिट्टी जांच के बारे में कृषि अधिकारी से पूछें।",kn:"ಮಣ್ಣಿನ ತೇವ ಮತ್ತು ಒಳಚರಂಡಿ ಪರಿಶೀಲಿಸಿ, ಎಲೆಗಳ ಕೆಳಗೆ ಕೀಟ ನೋಡಿ, ಮಣ್ಣು ಪರೀಕ್ಷೆ ಬಗ್ಗೆ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ.",te:"నేల తేమ, నీటి పారుదల పరిశీలించండి, ఆకుల కింద పురుగులు చూడండి, నేల పరీక్ష గురించి వ్యవసాయ అధికారిని అడగండి."}}};
+
+D.spot.sp={en:"• Mancozeb 75% WP: 2–2.5 g per litre water\n• Copper oxychloride 50% WP: 2.5–3 g per litre\n• Chlorothalonil 75% WP: 2 g per litre\n• Bio option: Trichoderma or Pseudomonas fluorescens (as per label)\nSpray every 7–10 days, morning or evening, not in rain or wind.",hi:"• मैंकोज़ेब 75% WP: 2–2.5 ग्राम प्रति लीटर पानी\n• कॉपर ऑक्सीक्लोराइड 50% WP: 2.5–3 ग्राम प्रति लीटर\n• क्लोरोथालोनिल 75% WP: 2 ग्राम प्रति लीटर\n• जैविक विकल्प: ट्राइकोडर्मा या स्यूडोमोनास फ्लोरेसेंस (लेबल अनुसार)\nहर 7–10 दिन में सुबह या शाम छिड़कें, बारिश या हवा में नहीं।",kn:"• ಮ್ಯಾಂಕೋಜೆಬ್ 75% WP: ಪ್ರತಿ ಲೀಟರ್ ನೀರಿಗೆ 2–2.5 ಗ್ರಾಂ\n• ಕಾಪರ್ ಆಕ್ಸಿಕ್ಲೋರೈಡ್ 50% WP: ಪ್ರತಿ ಲೀಟರ್‌ಗೆ 2.5–3 ಗ್ರಾಂ\n• ಕ್ಲೋರೋಥಲೋನಿಲ್ 75% WP: ಪ್ರತಿ ಲೀಟರ್‌ಗೆ 2 ಗ್ರಾಂ\n• ಜೈವಿಕ ಆಯ್ಕೆ: ಟ್ರೈಕೋಡರ್ಮಾ ಅಥವಾ ಸ್ಯೂಡೋಮೊನಾಸ್ ಫ್ಲೋರೆಸೆನ್ಸ್ (ಲೇಬಲ್ ಪ್ರಕಾರ)\nಪ್ರತಿ 7–10 ದಿನಕ್ಕೊಮ್ಮೆ ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಸಿಂಪಡಿಸಿ, ಮಳೆ ಅಥವಾ ಗಾಳಿಯಲ್ಲಿ ಬೇಡ.",te:"• మాంకోజెబ్ 75% WP: లీటరు నీటికి 2–2.5 గ్రాములు\n• కాపర్ ఆక్సీక్లోరైడ్ 50% WP: లీటరుకు 2.5–3 గ్రాములు\n• క్లోరోథలోనిల్ 75% WP: లీటరుకు 2 గ్రాములు\n• జీవ ఎంపిక: ట్రైకోడెర్మా లేదా సూడోమోనాస్ ఫ్లోరెసెన్స్ (లేబుల్ ప్రకారం)\nప్రతి 7–10 రోజులకు ఉదయం లేదా సాయంత్రం పిచికారీ చేయండి, వర్షం లేదా గాలిలో వద్దు."};
+D.yel.sp={en:"• Pale all over: 19:19:19 NPK 5 g per litre, or urea 10 g per litre\n• New leaves yellow, veins green: zinc sulphate 5 g or ferrous sulphate 5 g per litre\n• Curling leaves, whitefly or aphids (possible virus): neem oil 3–5 ml per litre; if heavy, imidacloprid 17.8% SL 0.3 ml per litre\n• Remove plants that look badly virus-infected\nCheck water and drainage first.",hi:"• पूरी पत्ती हल्की पीली: 19:19:19 NPK 5 ग्राम प्रति लीटर, या यूरिया 10 ग्राम प्रति लीटर\n• नई पत्तियां पीली, नसें हरी: ज़िंक सल्फेट 5 ग्राम या फेरस सल्फेट 5 ग्राम प्रति लीटर\n• मुड़ी पत्तियां, सफेद मक्खी या माहू (संभावित वायरस): नीम तेल 3–5 मिली प्रति लीटर; ज्यादा हो तो इमिडाक्लोप्रिड 17.8% SL 0.3 मिली प्रति लीटर\n• बहुत वायरस-ग्रस्त पौधे उखाड़ दें\nपहले पानी और जल निकासी जांचें।",kn:"• ಪೂರ್ತಿ ತಿಳಿ ಹಳದಿ: 19:19:19 NPK ಲೀಟರ್‌ಗೆ 5 ಗ್ರಾಂ, ಅಥವಾ ಯೂರಿಯಾ ಲೀಟರ್‌ಗೆ 10 ಗ್ರಾಂ\n• ಹೊಸ ಎಲೆ ಹಳದಿ, ನಾಳ ಹಸಿರು: ಜಿಂಕ್ ಸಲ್ಫೇಟ್ 5 ಗ್ರಾಂ ಅಥವಾ ಫೆರಸ್ ಸಲ್ಫೇಟ್ 5 ಗ್ರಾಂ ಪ್ರತಿ ಲೀಟರ್‌ಗೆ\n• ಎಲೆ ಸುರುಳಿ, ಬಿಳಿ ನೊಣ ಅಥವಾ ಹೇನು (ವೈರಸ್ ಸಾಧ್ಯತೆ): ಬೇವಿನ ಎಣ್ಣೆ ಲೀಟರ್‌ಗೆ 3–5 ಮಿಲಿ; ಹೆಚ್ಚಿದ್ದರೆ ಇಮಿಡಾಕ್ಲೋಪ್ರಿಡ್ 17.8% SL ಲೀಟರ್‌ಗೆ 0.3 ಮಿಲಿ\n• ತುಂಬಾ ವೈರಸ್ ಬಾಧಿತ ಗಿಡಗಳನ್ನು ತೆಗೆಯಿರಿ\nಮೊದಲು ನೀರು ಮತ್ತು ಒಳಚರಂಡಿ ಪರಿಶೀಲಿಸಿ.",te:"• మొత్తం లేత పసుపు: 19:19:19 NPK లీటరుకు 5 గ్రాములు, లేదా యూరియా లీటరుకు 10 గ్రాములు\n• కొత్త ఆకులు పసుపు, ఈనెలు ఆకుపచ్చ: జింక్ సల్ఫేట్ 5 గ్రా. లేదా ఫెర్రస్ సల్ఫేట్ 5 గ్రా. లీటరుకు\n• ఆకులు ముడుచుకోవడం, తెల్లదోమ లేదా పేనుబంక (వైరస్ అవకాశం): వేప నూనె లీటరుకు 3–5 మి.లీ.; ఎక్కువైతే ఇమిడాక్లోప్రిడ్ 17.8% SL లీటరుకు 0.3 మి.లీ.\n• బాగా వైరస్ సోకిన మొక్కలను తీసివేయండి\nముందు నీరు, నీటి పారుదల చూడండి."};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L=localStorage.getItem('lang')||'en',img=null,plants=[],sel=null,stream=null,facing='environment',res=null,cur='home';
+const t=k=>(T[L]&&T[L][k])||T.en[k]||k,COL={h:'#2fb344',a:'#e03b2f',u:'#f2c21b'},SN={h:'healthy',a:'affected',u:'unc'};
+function info(p){if(p.st==='h')return{n:t('healthy'),s:t('none'),a:'—',sp:'—'};if(p.st==='u')return{n:t('unc'),s:t('unc2'),a:t('unc2'),sp:'—'};const d=D[p.ty];return{n:d.n[L],s:d.s[L],a:d.a[L],sp:d.sp[L]}}
+function net(){const e=$('#net');e.textContent=navigator.onLine?t('onl'):t('offOn');e.className='pill'+(navigator.onLine?'':' off')}
+addEventListener('online',net);addEventListener('offline',net);
+function tr(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#ask').placeholder=t('ask');document.documentElement.lang=L;net();$('#qc').innerHTML=['q1','q2','q3','q4'].map(k=>`<button class="qchip" data-q="${k}">${t(k)}</button>`).join('');renderLib();if(res)render();if(cur==='rep')loadReps()}
+function show(p){cur=p;$$('.pg').forEach(e=>e.hidden=e.id!=='p-'+p);$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));if(p!=='scan')stopCam();if(p==='rep')loadReps();scrollTo(0,0)}
+$$('nav a').forEach(a=>a.onclick=()=>show(a.dataset.p));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+$('#lang').value=L;$('#lang').onchange=e=>{L=e.target.value;localStorage.setItem('lang',L);tr()};
+// ---- upload / camera
+function setImg(src){const i=new Image();i.onload=()=>{img=i;$('#prev').src=src;$('#pvBox').hidden=false;$('#res').hidden=true;$('#msg').hidden=true;step(2)};i.src=src}
+$('#dUp').onclick=()=>$('#file').click();const dz=$('#dUp');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('hv')}));dz.addEventListener('dragleave',()=>dz.classList.remove('hv'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('hv');const f=e.dataTransfer.files[0];if(f&&/image\/(jpe?g|png)/.test(f.type)){stopCam();setImg(URL.createObjectURL(f))}});
+$('#file').onchange=e=>{const f=e.target.files[0];if(f&&/image\/(jpe?g|png)/.test(f.type)){stopCam();setImg(URL.createObjectURL(f))}e.target.value=''};
+$('#bRm').onclick=()=>{img=null;res=null;$('#pvBox').hidden=true;$('#res').hidden=true;step(1)};
+function step(n){$$('.steps span').forEach((s,i)=>s.classList.toggle('on',i<n))}
+async function openCam(){try{stopCam();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});$('#vid').srcObject=stream;$('#camBox').hidden=false}catch(e){alert(e.message)}}
+function stopCam(){if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}$('#camBox').hidden=true}
+$('#dCam').onclick=openCam;$('#bSw').onclick=()=>{facing=facing==='environment'?'user':'environment';openCam()};
+$('#bCap').onclick=()=>{const v=$('#vid'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);setImg(c.toDataURL('image/jpeg',.92));stopCam()};
+// ---- detection (real pixel analysis, prototype: colour based)
+function cls(r,g,b){const mx=Math.max(r,g,b);if(g>r*1.05&&g>b*1.1&&g>45)return 1;if(r>120&&g>100&&b<g*.62&&Math.abs(r-g)<70&&r>=g*.8)return 3;if(mx<115&&r>=g*.95&&r-b>=8)return 4;if(r>g*1.05&&g>=b&&r>70&&r<200&&r-b>35)return 2;return 0}
+function detect(im){const iw=im.naturalWidth,ih=im.naturalHeight,W=Math.min(640,iw),H=Math.round(W*ih/iw),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+const g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+let s=0,s2=0,n=0;for(let y=1;y<H-1;y++)for(let q=1;q<W-1;q++){const k=y*W+q,l=4*g[k]-g[k-1]-g[k+1]-g[k-W]-g[k+W];s+=l;s2+=l*l;n++}
+if(s2/n-(s/n)**2<12)return{err:'blur'};
+const B=Math.max(8,Math.round(W/40)),gw=Math.ceil(W/B),gh=Math.ceil(H/B),bl=[];
+for(let by=0;by<gh;by++)for(let bx=0;bx<gw;bx++){const a=[0,0,0,0,0];let tot=0;for(let y=by*B;y<Math.min(H,by*B+B);y++)for(let q=bx*B;q<Math.min(W,bx*B+B);q++){const i=(y*W+q)*4;a[cls(d[i],d[i+1],d[i+2])]++;tot++}bl.push({a,tot,G:a[1]/tot>=.3,ok:a[1]/tot>=.3,seen:0})}
+for(let pass=0;pass<3;pass++){const prev=bl.map(b=>b.ok);bl.forEach((b,i)=>{if(b.ok||(b.a[3]+b.a[4])/b.tot<.3)return;const bx=i%gw,by=(i/gw)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=bx+dx,ny=by+dy;if(nx>=0&&ny>=0&&nx<gw&&ny<gh&&prev[ny*gw+nx])b.ok=true}})}
+let pb=0;bl.forEach(b=>{if(b.ok)pb++;const inn=b.a[1]/b.tot>=.55;b.g=b.ok?b.a[1]:0;b.br=b.ok&&inn?b.a[2]:0;b.ye=b.ok?b.a[3]:0;b.dk=b.ok?b.a[4]:0});
+if(pb/(gw*gh)<.03)return{err:'nogreen'};
+const out=[];
+for(let i=0;i<bl.length;i++){if(!bl[i].ok||bl[i].seen)continue;const q=[i],cm=[];bl[i].seen=1;
+while(q.length){const k=q.pop();cm.push(k);const bx=k%gw,by=(k/gw)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=bx+dx,ny=by+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;const j=ny*gw+nx;if(bl[j].ok&&!bl[j].seen){bl[j].seen=1;q.push(j)}}}
+let x0=1e9,x1=-1,y0=1e9,y1=-1;cm.forEach(k=>{const bx=k%gw,by=(k/gw)|0;x0=Math.min(x0,bx);x1=Math.max(x1,bx);y0=Math.min(y0,by);y1=Math.max(y1,by)});
+const big=(x1-x0>5||y1-y0>5),tiles={};cm.forEach(k=>{const bx=k%gw,by=(k/gw)|0,key=big?((bx/5)|0)+'_'+((by/5)|0):'0';(tiles[key]=tiles[key]||[]).push(k)});
+Object.values(tiles).forEach(tl=>{if(tl.length<2)return;let a=1e9,b=-1,c2=1e9,e=-1,G=0,Br=0,Ye=0,Dk=0;tl.forEach(k=>{const bx=k%gw,by=(k/gw)|0;a=Math.min(a,bx);b=Math.max(b,bx);c2=Math.min(c2,by);e=Math.max(e,by);G+=bl[k].g;Br+=bl[k].br;Ye+=bl[k].ye;Dk+=bl[k].dk});
+const den=G+Br+Ye+Dk,f=den?(Br+Ye+Dk)/den:0,dk=den?Dk/den:0;let st='u';if(den){if(f>=.12||dk>=.02)st='a';else if(f<.05&&dk<.008&&tl.length>=3)st='h'}
+out.push({x:a*B/W,y:c2*B/H,w:Math.min(1,(b+1)*B/W)-a*B/W,h:Math.min(1,(e+1)*B/H)-c2*B/H,st,ty:(Dk+Br>=Ye*.5)?'spot':'yel',f})})}
+out.sort((p,q)=>p.y-q.y||p.x-q.x).forEach((p,i)=>p.id=i+1);return{plants:out}}
+let showSp=false;
+function tint(g,w,h){plants.forEach(p=>{const x=Math.floor(p.x*w),y=Math.floor(p.y*h),ww=Math.max(1,Math.ceil(p.w*w)),hh=Math.max(1,Math.ceil(p.h*h));const id=g.getImageData(x,y,ww,hh),q=id.data;for(let i=0;i<q.length;i+=4){const k=cls(q[i],q[i+1],q[i+2]);if(k===3||k===4){q[i]=255;q[i+1]=30;q[i+2]=30}}g.putImageData(id,x,y)})}
+const cnt=ps=>{const h=ps.filter(p=>p.st==='h').length,a=ps.filter(p=>p.st==='a').length,u=ps.filter(p=>p.st==='u').length,T=ps.length;return{T,h,a,u,sc:T?Math.round(h/T*100):0,ph:T?Math.round(h/T*100):0,pa:T?Math.round(a/T*100):0,pu:T?Math.round(u/T*100):0}};
+$('#analyze').onclick=()=>{if(!img||$('#pvBox').classList.contains('scanning'))return;$('#pvBox').classList.add('scanning');setTimeout(runAnalyze,1100)};
+function runAnalyze(){$('#pvBox').classList.remove('scanning');const r=detect(img);if(r.err){$('#msg').textContent=t(r.err);$('#msg').hidden=false;$('#res').hidden=true;return}
+$('#msg').hidden=true;plants=r.plants;res=r;sel=null;$('#res').hidden=false;render();step(4);$('#res').scrollIntoView({behavior:'smooth'})}
+// ---- render
+function drawMain(c,w){const h=Math.round(w*img.naturalHeight/img.naturalWidth);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);if(showSp)tint(g,w,h);g.lineWidth=Math.max(2,w/300);g.font='bold '+Math.max(12,w/45)+'px sans-serif';
+plants.forEach(p=>{g.strokeStyle=COL[p.st];g.strokeRect(p.x*w,p.y*h,p.w*w,p.h*h);const tx=''+p.id,tw=g.measureText(tx).width+8,fh=parseInt(g.font)+4;g.fillStyle=COL[p.st];g.fillRect(p.x*w,p.y*h,tw,fh);g.fillStyle='#000';g.fillText(tx,p.x*w+4,p.y*h+fh-5)});
+if(sel){g.strokeStyle='#fff';g.lineWidth=g.lineWidth*2;g.strokeRect(sel.x*w,sel.y*h,sel.w*w,sel.h*h)}}
+function render(){drawMain($('#out'),Math.min(960,img.naturalWidth));const c=cnt(plants);$('#cT').textContent=c.T;$('#cH').textContent=c.h;$('#cA').textContent=c.a;$('#cU').textContent=c.u;$('#pH').textContent=c.ph+'%';$('#pA').textContent=c.pa+'%';$('#pU').textContent=c.pu+'%';$('#sc').textContent=c.sc+'%';$('#ring').style.background=`conic-gradient(var(--ok) ${c.sc*3.6}deg,#e5e5e5 0)`;draw3d();detail()}
+$('#out').onclick=e=>{const r=e.target.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;const hit=plants.filter(p=>nx>=p.x&&nx<=p.x+p.w&&ny>=p.y&&ny<=p.y+p.h).sort((a,b)=>a.w*a.h-b.w*b.h)[0];if(hit)pick(hit)};
+function pick(p){sel=p;tX=(p.x+p.w/2)*2-1;tz=((p.y+p.h/2)*2-1)/AR;dist=Math.min(dist,.7);render();$('#det').scrollIntoView({behavior:'smooth'})}
+function detail(){if(!sel){$('#det').hidden=true;return}$('#det').hidden=false;const I=info(sel);$('#dN').textContent='#'+sel.id+' – '+I.n;$('#dP').textContent=Math.round(sel.f*100)+'%';$('#dS').textContent=I.s;$('#dA').textContent=I.a;$('#dSp').textContent=I.sp;
+const w=img.naturalWidth,h=img.naturalHeight,sx=sel.x*w,sy=sel.y*h,sw=sel.w*w,sh=sel.h*h,W=320;[$('#cr1'),$('#cr2')].forEach(c=>{c.width=W;c.height=Math.max(1,Math.round(W*sh/sw));c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height)});
+const c=$('#cr2'),g=c.getContext('2d'),id=g.getImageData(0,0,c.width,c.height),p=id.data;for(let i=0;i<p.length;i+=4){const k=cls(p[i],p[i+1],p[i+2]);if(k>=2){p[i]=255;p[i+1]=0;p[i+2]=0}}g.putImageData(id,0,0)}
+// ---- real-photo 3D (WebGL, no libraries, works offline)
+let gl,pg,vb,ib,nI=0,tex=null,built=null,yaw=.5,pit=.9,dist=1.6,tX=0,tz=0,HM=[],GW=0,GH=0,AR=1,raf=0,polys=[];
+const gc=$('#gl'),oc=$('#ov'),w3=$('#w3'),og=oc.getContext('2d');
+const mm=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let q=0;for(let k=0;k<4;k++)q+=a[k*4+r]*b[c*4+k];o[c*4+r]=q}return o};
+function MVP(asp){const f=1/Math.tan(.4),n=.05,fa=50,P=new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]);
+const ex=tX+dist*Math.cos(pit)*Math.sin(yaw),ey=dist*Math.sin(pit),ez=tz+dist*Math.cos(pit)*Math.cos(yaw);
+let zx=ex-tX,zy=ey,zz=ez-tz,l=Math.hypot(zx,zy,zz);zx/=l;zy/=l;zz/=l;let xx=zz,xz=-zx;l=Math.hypot(xx,xz);xx/=l;xz/=l;
+const yx=zy*xz,yy=zz*xx-zx*xz,yz=-zy*xx;
+const V=new Float32Array([xx,yx,zx,0,0,yy,zy,0,xz,yz,zz,0,-(xx*ex+xz*ez),-(yx*ex+yy*ey+yz*ez),-(zx*ex+zy*ey+zz*ez),1]);return mm(P,V)}
+function sp(M,x,y,z,w,h){const X=M[0]*x+M[4]*y+M[8]*z+M[12],Y=M[1]*x+M[5]*y+M[9]*z+M[13],W=M[3]*x+M[7]*y+M[11]*z+M[15];if(W<=.02)return null;return{x:(X/W*.5+.5)*w,y:(1-(Y/W*.5+.5))*h}}
+const hAt=(x,z)=>{const i=Math.max(0,Math.min(GW,Math.round((x+1)/2*GW))),j=Math.max(0,Math.min(GH,Math.round((z*AR+1)/2*GH)));return HM[j*(GW+1)+i]||0};
+function build3d(){if(built===res)return;built=res;
+if(!gl){gl=gc.getContext('webgl')||gc.getContext('experimental-webgl');if(!gl){w3.innerHTML='<p style="padding:20px">WebGL is not supported on this device.</p>';return}
+pg=gl.createProgram();const sh=(ty,q)=>{const o=gl.createShader(ty);gl.shaderSource(o,q);gl.compileShader(o);gl.attachShader(pg,o)};
+sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec2 u;attribute float k;uniform mat4 m;varying vec2 v;varying float s;void main(){v=u;s=k;gl_Position=m*vec4(p,1.);}');
+sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;varying float s;uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*s,1.);}');
+gl.linkProgram(pg);gl.useProgram(pg);vb=gl.createBuffer();ib=gl.createBuffer();tex=gl.createTexture();gl.enable(gl.DEPTH_TEST)}
+AR=img.naturalWidth/img.naturalHeight;GW=Math.max(24,Math.round(AR>=1?200:200*AR));GH=Math.max(24,Math.round(GW/AR));
+const hc=document.createElement('canvas');hc.width=GW+1;hc.height=GH+1;const hx=hc.getContext('2d',{willReadFrequently:true});hx.drawImage(img,0,0,GW+1,GH+1);const d=hx.getImageData(0,0,GW+1,GH+1).data,N=(GW+1)*(GH+1);
+let H=new Float32Array(N);for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];H[i]=Math.max(0,Math.min(1,(g-Math.max(r,b))/60+.15))}
+for(let pass=0;pass<3;pass++){const o=new Float32Array(N);for(let j=0;j<=GH;j++)for(let i=0;i<=GW;i++){let q=0,c=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,e=j+dj;if(a>=0&&e>=0&&a<=GW&&e<=GH){q+=H[e*(GW+1)+a];c++}}o[j*(GW+1)+i]=q/c}H=o}
+HM=H.map(v=>v*.06);const V=new Float32Array(N*6),wz=2/AR;
+for(let j=0;j<=GH;j++)for(let i=0;i<=GW;i++){const k=j*(GW+1)+i,l=HM[j*(GW+1)+Math.max(0,i-1)],r=HM[j*(GW+1)+Math.min(GW,i+1)],u=HM[Math.max(0,j-1)*(GW+1)+i],dn=HM[Math.min(GH,j+1)*(GW+1)+i];
+let nx=-(r-l)/(4/GW),nz=-(dn-u)/(2*wz/GH);const nl=Math.hypot(nx,1,nz);const sh=.9+.2*Math.max(0,(nx*-.4+.8-nz*.3)/nl);
+V.set([i/GW*2-1,HM[k],(j/GH*2-1)/AR,i/GW,j/GH,Math.min(1.12,sh)],k*6)}
+const I=new Uint16Array(GW*GH*6);let q=0;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const a=j*(GW+1)+i,b=a+1,c=a+GW+1,e=c+1;I.set([a,c,b,b,c,e],q);q+=6}nI=q;
+gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+const cap=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),2048),p2=v=>Math.pow(2,Math.round(Math.log2(Math.max(2,Math.min(v,cap))))),tc=document.createElement('canvas');tc.width=p2(img.naturalWidth);tc.height=p2(img.naturalHeight);const tg=tc.getContext('2d');tg.imageSmoothingQuality='high';tg.drawImage(img,0,0,tc.width,tc.height);
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const ax=gl.getExtension('EXT_texture_filter_anisotropic');if(ax)gl.texParameterf(gl.TEXTURE_2D,ax.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ax.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+yaw=.5;pit=.9;dist=1.6;tX=0;tz=0}
+const dirty=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+function draw3d(){if(!img)return;build3d();dirty()}
+function frame(){raf=0;if(!gl||!img||!HM.length)return;const w=w3.clientWidth,h=w3.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
+if(gc.width!==(w*dp|0)||gc.height!==(h*dp|0)){gc.width=oc.width=w*dp|0;gc.height=oc.height=h*dp|0}
+gl.viewport(0,0,gc.width,gc.height);gl.clearColor(.81,.86,.77,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const M=MVP(w/h);gl.useProgram(pg);gl.uniformMatrix4fv(gl.getUniformLocation(pg,'m'),false,M);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+[['p',3,0],['u',2,12],['k',1,20]].forEach(([n,sz,off])=>{const a=gl.getAttribLocation(pg,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,sz,gl.FLOAT,false,24,off)});
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.drawElements(gl.TRIANGLES,nI,gl.UNSIGNED_SHORT,0);
+const g=og;g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);polys=[];
+const order=plants.map(p=>{const X=(p.x+p.w/2)*2-1,Z=((p.y+p.h/2)*2-1)/AR;return{p,z:sp(M,X,hAt(X,Z),Z,w,h)}});
+plants.forEach(p=>{const cs=[[p.x,p.y],[p.x+p.w,p.y],[p.x+p.w,p.y+p.h],[p.x,p.y+p.h]].map(([a,b])=>{const X=a*2-1,Z=(b*2-1)/AR;return sp(M,X,hAt(X,Z)+.004,Z,w,h)});if(cs.some(c=>!c))return;polys.push({p,cs});
+const xs=cs.map(c=>c.x),ys=cs.map(c=>c.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x1<0||x0>w||y1<0||y0>h)return;
+const col=COL[p.st],bw=x1-x0;g.beginPath();cs.forEach((c,i)=>i?g.lineTo(c.x,c.y):g.moveTo(c.x,c.y));g.closePath();g.fillStyle=col+(p.st==='h'?'18':'33');g.fill();g.lineWidth=sel===p?4:2.5;g.strokeStyle=sel===p?'#fff':col;g.stroke();if(sel===p){g.lineWidth=1.5;g.strokeStyle=col;g.stroke()}
+const minw=p.st==='h'?70:22,k=Math.max(0,Math.min(1,(bw-minw)/40));if(k>0){const lab='#'+p.id+(bw>130?' · '+t(SN[p.st]):'');g.save();g.translate((x0+x1)/2,y0-4);g.scale(k,k);g.font='bold 13px sans-serif';const tw=g.measureText(lab).width+14;g.fillStyle=col;g.beginPath();if(g.roundRect)g.roundRect(-tw/2,-24,tw,22,11);else g.rect(-tw/2,-24,tw,22);g.fill();g.fillStyle='#000';g.textAlign='center';g.fillText(lab,0,-8);g.restore()}})}
+function pan(dx,dy){const sc=dist*1.3/Math.max(200,w3.clientHeight);tX+=-dx*sc*Math.cos(yaw)-Math.sin(yaw)*dy*sc;tz+=dx*sc*Math.sin(yaw)-Math.cos(yaw)*dy*sc;tX=Math.max(-1.3,Math.min(1.3,tX));tz=Math.max(-1.3/AR,Math.min(1.3/AR,tz))}
+const ptr=new Map();let mv=0;
+w3.onpointerdown=e=>{if(e.target.closest('button'))return;w3.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=0};
+w3.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const nx=e.clientX,ny=e.clientY;
+if(ptr.size===1){const dx=nx-o.x,dy=ny-o.y;mv+=Math.abs(dx)+Math.abs(dy);if(e.shiftKey||e.buttons===2)pan(dx,dy);else{yaw-=dx*.008;pit=Math.max(.15,Math.min(1.5,pit+dy*.008))}}
+else if(ptr.size===2){const other=[...ptr.entries()].find(a=>a[0]!==e.pointerId)[1];const d0=Math.hypot(o.x-other.x,o.y-other.y),d1=Math.hypot(nx-other.x,ny-other.y);if(d1>0)dist=Math.max(.12,Math.min(4,dist*d0/d1));pan((nx-o.x)/2,(ny-o.y)/2);mv=99}
+ptr.set(e.pointerId,{x:nx,y:ny});dirty()};
+w3.onpointerup=w3.onpointercancel=e=>{const had=ptr.delete(e.pointerId);if(had&&mv<6&&ptr.size===0&&e.type==='pointerup'){const r=w3.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,ba=1e12;polys.forEach(({p,cs})=>{let ins=false;for(let i=0,j=3;i<4;j=i++){if((cs[i].y>y)!==(cs[j].y>y)&&x<(cs[j].x-cs[i].x)*(y-cs[i].y)/(cs[j].y-cs[i].y)+cs[i].x)ins=!ins}if(ins){const a=p.w*p.h;if(a<ba){ba=a;best=p}}});if(best)pick(best)}};
+w3.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.12,Math.min(4,dist*(e.deltaY<0?.88:1.14)));dirty()},{passive:false});w3.oncontextmenu=e=>e.preventDefault();
+$('#zi').onclick=()=>{dist=Math.max(.12,dist*.75);dirty()};$('#zo').onclick=()=>{dist=Math.min(4,dist*1.3);dirty()};$('#zr').onclick=()=>{yaw=.5;pit=.9;dist=1.6;tX=0;tz=0;dirty()};$('#zt').onclick=()=>{yaw=0;pit=1.5;dirty()};addEventListener('resize',dirty);
+// ---- library
+function renderLib(){const LI={spot:'🍂',yel:'🌼',kb0:'🐛',kb1:'☁️',kb2:'🦠',kb3:'🧪',kb4:'🍄'};const card=(n,s,a,sp,k)=>`<div class="card lcard"><div class="lh"><span class="lic">${LI[k]||'🌿'}</span><h2>${n}</h2></div><div class="lb">${s?`<p><b>${t('sym')}:</b> ${s}</p>`:''}${a?`<p><b>${t('act')}:</b> ${a}</p>`:''}<p><b>${t('spr')}:</b></p><div style="white-space:pre-line">${sp}</div><button class="btn l" data-spk="${k}">🔊 ${t('speak')}</button></div></div>`;
+$('#libL').innerHTML=Object.entries(D).map(([k,d])=>card(d.n[L],d.s[L],d.a[L],d.sp[L],k)).join('')+KB.map((k,i)=>card(k.t[L],'','',t('opts')+'\n'+k.p.map(x=>'• '+x).join('\n'),'kb'+i)).join('')+`<div class="warn">${t('proto')}</div><div class="warn">${t('safe')}</div>`}
+$('#libL').onclick=e=>{const b=e.target.closest('[data-spk]');if(!b)return;const k=b.dataset.spk;if(k.startsWith('kb')){const z=KB[+k.slice(2)];say(z.t[L]+'. '+t('opts')+' '+z.p.join('. '))}else{const d=D[k];say(d.n[L]+'. '+d.s[L]+'. '+d.a[L]+'. '+d.sp[L])}};
+// ---- reports (IndexedDB) + print
+const db=new Promise((ok,no)=>{const q=indexedDB.open('agrishield',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=no});
+const tx=async(m,f)=>{const d=await db;return new Promise((ok,no)=>{const q=f(d.transaction('r',m).objectStore('r'));q.onsuccess=()=>ok(q.result);q.onerror=no})};
+const cur2=()=>({date:new Date().toLocaleString(),img:$('#out').toDataURL('image/jpeg',.7),plants:plants.map(p=>({...p}))});
+$('#bSave').onclick=async()=>{await tx('readwrite',s=>s.add(cur2()));show('rep')};
+function printRep(r){const c=cnt(r.plants);$('#printArea').innerHTML=`<h1>AgriShield</h1><p>${r.date}</p><img src="${r.img}" style="width:100%"><p>${t('total')}: <b>${c.T}</b> | ${t('healthy')}: <b>${c.h}</b> (${c.ph}%) | ${t('affected')}: <b>${c.a}</b> (${c.pa}%) | ${t('unc')}: <b>${c.u}</b> (${c.pu}%) | ${t('score')}: <b>${c.sc}%</b></p><table><tr><th>#</th><th></th><th>${t('conf')}</th><th>${t('sym')}</th><th>${t('act')}</th><th>${t('spr')}</th></tr>${r.plants.map(p=>{L=L;const I=info(p);return`<tr><td>${p.id}</td><td>${I.n}</td><td>${Math.round(p.f*100)}%</td><td>${I.s}</td><td>${I.a}</td><td style="white-space:pre-line">${I.sp}</td></tr>`}).join('')}</table><p><i>${t('proto')}</i></p><p>${t('safe')}</p>`;setTimeout(()=>print(),150)}
+$('#bPrint').onclick=()=>printRep(cur2());$('#bShare').onclick=()=>shareRep(cur2());$('#bSp').onclick=()=>{showSp=!showSp;render()};
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+async function shareRep(r){const c=cnt(r.plants),txt='AgriShield – '+r.date+'\n'+t('total')+': '+c.T+', '+t('healthy')+': '+c.h+', '+t('affected')+': '+c.a+', '+t('unc')+': '+c.u+', '+t('score')+': '+c.sc+'%\n'+r.plants.filter(p=>p.st==='a').slice(0,8).map(p=>'#'+p.id+' '+info(p).n).join('\n');
+try{const bl=await (await fetch(r.img)).blob(),f=new File([bl],'agrishield-report.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'AgriShield'});return}}catch(e){if(e&&e.name==='AbortError')return}
+if(navigator.share){try{await navigator.share({text:txt,title:'AgriShield'});return}catch(e){if(e&&e.name==='AbortError')return}}
+if(navigator.onLine)window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');else{try{await navigator.clipboard.writeText(txt)}catch(e){}toast(t('copied'))}}
+async function loadReps(){const a=await tx('readonly',s=>s.getAll());$('#repL').innerHTML=a.length?'':`<p>${t('empty')}</p>`;a.reverse().forEach(r=>{const c=cnt(r.plants),d=document.createElement('div');d.className='card';d.style.margin='10px 0';d.innerHTML=`<img src="${r.img}" style="width:100%;max-width:300px"><p>${r.date}<br>${t('total')}: ${c.T} · ${t('score')}: ${c.sc}%</p>`;const b=document.createElement('button');b.className='btn';b.textContent=t('print');b.onclick=()=>printRep(r);const x=document.createElement('button');x.className='btn l';x.textContent=t('del');x.onclick=async()=>{await tx('readwrite',s=>s.delete(r.id));loadReps()};const sh=document.createElement('button');sh.className='btn l';sh.textContent='↗ '+t('share');sh.onclick=()=>shareRep(r);d.append(b,sh,x);$('#repL').append(d)})}
+// ---- voice assistant (keyword intents, fully local)
+const VL={en:'en-IN',hi:'hi-IN',kn:'kn-IN',te:'te-IN'};
+let audQ=[];
+function say(txt,quiet){if(window.speechSynthesis){const vs=speechSynthesis.getVoices(),want=VL[L].toLowerCase(),v=vs.find(x=>x.lang.replace('_','-').toLowerCase()===want)||vs.find(x=>x.lang.toLowerCase().startsWith(want.slice(0,2)));if(v){const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;speechSynthesis.cancel();speechSynthesis.speak(u);return}}
+if(navigator.onLine){onlineSay(txt,quiet);return}if(!quiet)alert(t('nov'))}
+function onlineSay(txt,quiet){const parts=txt.replace(/\n+/g,'. ').split(/(?<=[.।!?])\s+/),ch=[];let cur='';parts.forEach(p=>{if((cur+' '+p).length>170){if(cur)ch.push(cur);cur=p.slice(0,170)}else cur=(cur+' '+p).trim()});if(cur)ch.push(cur);
+audQ.forEach(a=>a.pause());audQ=[];toast(t('onv'));let i=0,failed=false;const next=()=>{if(i>=ch.length||failed)return;const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+L+'&q='+encodeURIComponent(ch[i++]));a.referrerPolicy='no-referrer';audQ.push(a);a.onended=next;a.onerror=()=>{if(!failed){failed=true;if(!quiet)alert(t('nov'))}};a.play().catch(()=>{if(!failed){failed=true;if(!quiet)alert(t('nov'))}})};next()}
+$('#dSpk').onclick=()=>{const I=info(sel);say(I.n+'. '+I.s+'. '+I.a+'. '+I.sp)};
+function bot(m,sp){const d=document.createElement('div');d.className='m b';const s=document.createElement('span'),b=document.createElement('button');s.textContent=m;b.textContent='🔊';b.style.cssText='border:0;background:none;font-size:22px;cursor:pointer;float:right;margin-left:8px';b.onclick=()=>say(m);d.append(b,s);$('#chat').append(d);$('#chat').scrollTop=1e9;if(sp)say(m,true)}
+function answer(q){q=q.toLowerCase();
+if(/which plant|affected plants|कौन से पौधे|ಯಾವ ಗಿಡ|ఏ మొక్కలు/.test(q)){if(!res)return t('nogreen');return t('affected')+': '+(plants.filter(p=>p.st==='a').map(p=>'#'+p.id).join(', ')||'0')}
+for(const k of KB)if(k.re.test(q))return kbText(k);
+if(/spray|spary|spra|medicine|tablet|chemical|pesticide|fungicide|दवा|छिड़काव|ಔಷಧ|ಸಿಂಪಡ|మందు|పిచికారీ/.test(q)){const p=sel&&sel.st==='a'?sel:plants.find(p=>p.st==='a');return p?info(p).n+'\n'+info(p).sp+'\n\n'+t('safe'):kbText(KB[4])}
+if(/disease|what is|रोग|ರೋಗ|వ్యాధి/.test(q)){if(sel)return info(sel).n+'. '+info(sel).s;if(!res)return t('nogreen');const n=[...new Set(plants.filter(p=>p.st==='a').map(p=>info(p).n))];return t('affected')+': '+plants.filter(p=>p.st==='a').length+(n.length?'\n'+n.join('\n'):'')}
+if(/solution|protect|prevent|how|समाधान|उपाय|बचाव|ಪರಿಹಾರ|ತಡೆ|పరిష్కార|నివారణ/.test(q))return sel&&sel.st==='a'?info(sel).a+'\n'+info(sel).sp:t('prev');
+return t('hint')}
+function ask(q){const d=document.createElement('div');d.className='m u';d.textContent=q;$('#chat').append(d);bot(answer(q),true)}
+$('#send').onclick=()=>{const v=$('#ask').value.trim();if(v){$('#ask').value='';ask(v)}};$('#ask').onkeydown=e=>{if(e.key==='Enter')$('#send').click()};
+$('#mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert(t('nov'));const r=new R();r.lang=VL[L];r.onresult=e=>{$('#ask').value=e.results[0][0].transcript;$('#send').click()};r.start()};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+$('#qc').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(b.textContent)};
+bot(t('hint'));show('home');tr();step(1);
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
